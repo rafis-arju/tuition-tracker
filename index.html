@@ -21,10 +21,10 @@
       --gold-bg: #fef3c7;
       --gold-text: #92400e;
       --gold-border: #fde68a;
-      --radius: 14px;
+      --radius: 16px;
       --radius-sm: 10px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
     }
 
     [data-theme="dark"] {
@@ -37,14 +37,14 @@
       --border: #1f2937;
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-soft: rgba(59, 130, 246, 0.16);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
+      --danger-soft: rgba(239, 68, 68, 0.16);
       --gold-bg: rgba(245, 158, 11, 0.16);
       --gold-text: #fbbf24;
       --gold-border: rgba(245, 158, 11, 0.35);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,21 +65,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 7px;
+      padding: 10px 15px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       font-family: inherit;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-outline {
@@ -91,22 +92,11 @@
     .btn-danger {
       background: var(--danger-soft);
       color: var(--danger);
-      border-color: transparent;
     }
     .btn-danger:hover {
       background: var(--danger);
       color: #fff;
     }
-    .btn-icon {
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .btn-icon:hover { background: var(--surface-hover); }
 
     /* Auth Screen */
     .auth-wrap {
@@ -116,8 +106,8 @@
       justify-content: center;
       padding: 20px;
       background:
-        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.08), transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.08), transparent 40%),
+        radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.09), transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(79, 70, 229, 0.08), transparent 42%),
         var(--bg);
     }
     .auth-card {
@@ -125,15 +115,15 @@
       max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 32px;
+      border-radius: 20px;
+      padding: 34px 28px;
       box-shadow: var(--shadow-md);
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.3px;
       color: var(--text);
@@ -150,6 +140,7 @@
       font-size: 16px;
       font-weight: 800;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
     }
     .brand span.accent { color: var(--primary); }
     .auth-sub {
@@ -157,15 +148,14 @@
       color: var(--text-muted);
       margin: 8px 0 24px;
     }
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 15px; }
     .field label {
       display: block;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 6px;
-      color: var(--text);
     }
-    .field input, .field select {
+    .field input {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid var(--border);
@@ -174,7 +164,6 @@
       background: var(--bg);
       color: var(--text);
       font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .field input:focus {
       outline: none;
@@ -208,7 +197,6 @@
       text-decoration: none;
       margin-left: 4px;
     }
-    .auth-toggle a:hover { text-decoration: underline; }
     .error-msg {
       color: var(--danger);
       font-size: 13px;
@@ -222,16 +210,15 @@
     /* App Shell */
     .app {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 256px 1fr;
       min-height: 100vh;
     }
+
+    /* Desktop Sidebar */
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 22px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -240,7 +227,7 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: var(--text-muted);
       padding: 0 12px;
       margin: 26px 0 8px;
@@ -250,8 +237,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      text-align: left;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       border: none;
       background: transparent;
@@ -262,71 +248,146 @@
       margin-bottom: 4px;
       transition: all 0.15s ease;
       font-family: inherit;
+      text-align: left;
     }
-    .nav-item:hover {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    .nav-item.active {
-      background: var(--primary-soft);
-      color: var(--primary);
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* Workspace Column */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
-    .user-box {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      font-size: 13px;
-    }
-    .user-email {
-      font-weight: 600;
-      word-break: break-all;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .owner-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--gold-bg);
-      color: var(--gold-text);
-      border: 1px solid var(--gold-border);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    /* Main Content */
-    .main {
-      padding: 28px 34px;
-      max-width: 1140px;
-      width: 100%;
-      margin: 0 auto;
-    }
+    /* Top Header (Account menu on top-right) */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
       gap: 14px;
-      flex-wrap: wrap;
     }
-    .topbar h1 {
-      font-size: 24px;
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .desktop-brand { display: none; }
+    .title-group h1 {
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.3px;
+      line-height: 1.25;
     }
     .date-line {
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .topbar-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* Account Pill & Dropdown */
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .account-btn:hover { background: var(--surface-2); }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .owner-pill {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .account-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 12px;
+      z-index: 50;
+    }
+    .account-meta {
+      padding: 6px 8px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .account-meta .label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+    .account-meta .email { font-size: 13px; font-weight: 700; word-break: break-all; }
+    .menu-action {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 4px;
+    }
+    .menu-action:hover { background: var(--surface-2); }
+    .menu-action.danger { color: var(--danger); margin-bottom: 0; }
+    .menu-action.danger:hover { background: var(--danger-soft); }
+
+    /* Main Content */
+    .main {
+      padding: 24px 28px 40px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     /* Cards */
@@ -334,7 +395,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
     }
@@ -342,43 +403,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .card-header h3 {
-      font-size: 16px;
-      font-weight: 700;
-    }
+    .card-header h3 { font-size: 15.5px; font-weight: 700; }
 
     /* Hero Countdown */
     .hero-countdown {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #1d4ed8 100%);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 26px;
       box-shadow: var(--shadow-md);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       position: relative;
       overflow: hidden;
     }
     .hero-countdown::after {
       content: "";
       position: absolute;
-      width: 220px;
-      height: 220px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.22);
-      filter: blur(50px);
-      top: -60px;
-      right: -40px;
+      background: rgba(96, 165, 250, 0.24);
+      filter: blur(55px);
+      top: -70px;
+      right: -50px;
       pointer-events: none;
     }
     .cd-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -393,18 +451,10 @@
       background: #22c55e;
       box-shadow: 0 0 8px #22c55e;
     }
-    .cd-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .cd-sub {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-    }
+    .cd-title { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .cd-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 18px; }
     .cd-timer {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 1px;
@@ -422,27 +472,11 @@
       border-radius: var(--radius-sm);
       background: var(--bg);
       margin-bottom: 10px;
-      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .list-item:hover {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-    }
-    .list-item h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .list-item p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .empty {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 36px 16px;
-      font-size: 14px;
-    }
+    .list-item:last-child { margin-bottom: 0; }
+    .list-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .list-item p { font-size: 13px; color: var(--text-muted); }
+    .empty { text-align: center; color: var(--text-muted); padding: 32px 14px; font-size: 14px; }
 
     /* Weekly Matrix Table */
     .table-wrap { overflow-x: auto; }
@@ -456,7 +490,7 @@
     th, td {
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      padding: 12px 10px;
+      padding: 11px 9px;
       text-align: center;
       vertical-align: top;
       width: 14.28%;
@@ -466,7 +500,6 @@
       background: var(--surface-2);
       font-weight: 700;
       border-top: 1px solid var(--border);
-      color: var(--text);
     }
     th:first-child { border-top-left-radius: 10px; }
     th:last-child { border-top-right-radius: 10px; }
@@ -476,19 +509,13 @@
       display: block;
       color: #fff;
       border-radius: 8px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       margin-bottom: 6px;
       font-size: 12px;
       font-weight: 600;
       text-align: left;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
-    .chip small {
-      display: block;
-      font-weight: 500;
-      opacity: 0.9;
-      margin-top: 2px;
-    }
+    .chip small { display: block; font-weight: 500; opacity: 0.92; margin-top: 2px; }
 
     /* Modal */
     .modal-bg {
@@ -500,28 +527,19 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 70;
     }
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       width: 100%;
-      max-width: 480px;
-      padding: 26px;
+      max-width: 470px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
     }
-    .modal h3 {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-    .days-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 6px;
-    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+    .days-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
     .day-check {
       display: inline-flex;
       align-items: center;
@@ -535,35 +553,49 @@
       cursor: pointer;
     }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 20px;
-    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+    /* Mobile Bottom Navbar */
+    .bottom-nav { display: none; }
 
     @media (max-width: 840px) {
       .app { grid-template-columns: 1fr; }
-      .sidebar {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-label { display: none; }
-      .nav-group {
-        display: flex;
-        gap: 6px;
-        overflow-x: auto;
-        margin: 14px 0;
-      }
-      .nav-item {
-        width: auto;
-        white-space: nowrap;
-        margin-bottom: 0;
-      }
-      .main { padding: 18px 16px; }
+      .sidebar { display: none; }
+      .desktop-brand { display: inline-flex; }
+      .topbar { padding: 12px 16px; }
+      .title-group h1 { font-size: 17px; }
+      .date-line { font-size: 11.5px; max-width: 190px; }
+      .account-email-text { display: none; }
+      .btn-add-label { display: none; }
+      .btn-add { padding: 9px 11px; }
+      .main { padding: 16px 14px 92px; }
+      .hero-countdown { padding: 20px; border-radius: 16px; }
       .cd-timer { font-size: 32px; }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      }
+      .bottom-nav .nav-item {
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding: 7px 4px;
+        margin-bottom: 0;
+        font-size: 11.5px;
+        border-radius: 10px;
+      }
+      .bottom-nav .nav-item svg { width: 19px; height: 19px; }
     }
   </style>
 </head>
@@ -603,90 +635,134 @@
 
   <!-- Main App -->
   <div id="app-screen" class="app hidden">
+    <!-- Desktop Sidebar -->
     <aside class="sidebar">
-      <div>
-        <div class="brand">
-          <span class="brand-mark">ট</span>
-          <span>টিউশনি ট্র্যাকার <span class="accent">প্রো</span></span>
-        </div>
-        <div class="nav-label">মেনু</div>
-        <div class="nav-group">
-          <button class="nav-item active" data-view="today">আজকের রুটিন</button>
-          <button class="nav-item" data-view="weekly">সাপ্তাহিক রুটিন</button>
-          <button class="nav-item" data-view="manage">সব টিউশনি</button>
-        </div>
+      <div class="brand">
+        <span class="brand-mark">ট</span>
+        <span>টিউশনি ট্র্যাকার <span class="accent">প্রো</span></span>
       </div>
-
-      <div class="user-box">
-        <div class="user-email" id="user-email"></div>
-        <div id="owner-badge" class="owner-badge hidden">★ Owner</div>
-        <button class="btn btn-outline" id="logout-btn" style="width:100%;padding:8px 12px;font-size:13px;">লগআউট</button>
-      </div>
+      <div class="nav-label">মেনু</div>
+      <button class="nav-item active" data-view="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>আজকের রুটিন</span>
+      </button>
+      <button class="nav-item" data-view="weekly">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>সাপ্তাহিক রুটিন</span>
+      </button>
+      <button class="nav-item" data-view="manage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>সব টিউশনি</span>
+      </button>
     </aside>
 
-    <main class="main">
-      <div class="topbar">
-        <div>
-          <h1 id="page-title">আজকের রুটিন</h1>
-          <div class="date-line" id="live-clock"></div>
+    <div class="workspace">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand desktop-brand" title="টিউশনি ট্র্যাকার প্রো">
+            <span class="brand-mark">ট</span>
+          </div>
+          <div class="title-group">
+            <h1 id="page-title">আজকের রুটিন</h1>
+            <div class="date-line" id="live-clock"></div>
+          </div>
         </div>
-        <div class="topbar-actions">
-          <button class="btn-icon" id="theme-toggle" title="থিম পরিবর্তন করুন">🌙</button>
-          <button class="btn btn-primary" id="open-add-btn">+ নতুন টিউশনি</button>
-        </div>
-      </div>
 
-      <!-- Today View -->
-      <section id="view-today">
-        <div class="hero-countdown">
-          <div class="cd-pill"><span class="cd-dot"></span><span id="cd-label">পরবর্তী টিউশনি</span></div>
-          <div class="cd-title" id="cd-title">কোনো টিউশনি নির্ধারিত নেই</div>
-          <div class="cd-sub" id="cd-sub">নতুন টিউশনি যোগ করতে উপরের বাটনে ক্লিক করুন</div>
-          <div class="cd-timer" id="cd-timer">00:00:00</div>
-        </div>
-        <div class="card">
-          <div class="card-header">
-            <h3>আজকের তালিকা</h3>
-          </div>
-          <div id="today-list"></div>
-        </div>
-      </section>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-add" id="open-add-btn" title="নতুন টিউশনি">
+            <span>+</span>
+            <span class="btn-add-label">নতুন টিউশনি</span>
+          </button>
 
-      <!-- Weekly View -->
-      <section id="view-weekly" class="hidden">
-        <div class="card">
-          <div class="card-header">
-            <h3>সাপ্তাহিক ম্যাট্রিক্স</h3>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>শনি</th>
-                  <th>রবি</th>
-                  <th>সোম</th>
-                  <th>মঙ্গল</th>
-                  <th>বুধ</th>
-                  <th>বৃহস্পতি</th>
-                  <th>শুক্র</th>
-                </tr>
-              </thead>
-              <tbody id="weekly-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+          <button class="account-btn" id="account-menu-btn" aria-expanded="false">
+            <span class="avatar" id="user-avatar">U</span>
+            <span class="account-email-text" id="user-email-short">Account</span>
+            <span class="owner-pill hidden" id="owner-badge">Owner</span>
+          </button>
 
-      <!-- Manage View -->
-      <section id="view-manage" class="hidden">
-        <div class="card">
-          <div class="field" style="margin-bottom:16px;">
-            <input type="text" id="search-input" placeholder="ছাত্র/ব্যাচের নাম বা বিষয় দিয়ে খুঁজুন..." />
+          <div class="account-menu hidden" id="account-menu">
+            <div class="account-meta">
+              <div class="label">সাইন ইন করা অ্যাকাউন্ট</div>
+              <div class="email" id="user-email"></div>
+            </div>
+            <button class="menu-action" id="theme-toggle">
+              <span>থিম পরিবর্তন</span>
+              <span id="theme-icon">🌙</span>
+            </button>
+            <button class="menu-action danger" id="logout-btn">
+              <span>লগআউট</span>
+              <span>↗</span>
+            </button>
           </div>
-          <div id="manage-list"></div>
         </div>
-      </section>
-    </main>
+      </header>
+
+      <main class="main">
+        <!-- Today View -->
+        <section id="view-today">
+          <div class="hero-countdown">
+            <div class="cd-pill"><span class="cd-dot"></span><span id="cd-label">পরবর্তী টিউশনি</span></div>
+            <div class="cd-title" id="cd-title">কোনো টিউশনি নির্ধারিত নেই</div>
+            <div class="cd-sub" id="cd-sub">নতুন টিউশনি যোগ করতে উপরের বাটনে ক্লিক করুন</div>
+            <div class="cd-timer" id="cd-timer">00:00:00</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>আজকের তালিকা</h3></div>
+            <div id="today-list"></div>
+          </div>
+        </section>
+
+        <!-- Weekly View -->
+        <section id="view-weekly" class="hidden">
+          <div class="card">
+            <div class="card-header"><h3>সাপ্তাহিক ম্যাট্রিক্স</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>শনি</th>
+                    <th>রবি</th>
+                    <th>সোম</th>
+                    <th>মঙ্গল</th>
+                    <th>বুধ</th>
+                    <th>বৃহস্পতি</th>
+                    <th>শুক্র</th>
+                  </tr>
+                </thead>
+                <tbody id="weekly-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Manage View -->
+        <section id="view-manage" class="hidden">
+          <div class="card">
+            <div class="field" style="margin-bottom:14px;">
+              <input type="text" id="search-input" placeholder="ছাত্র/ব্যাচের নাম বা বিষয় দিয়ে খুঁজুন..." />
+            </div>
+            <div id="manage-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navbar -->
+    <nav class="bottom-nav" aria-label="মোবাইল নেভিগেশন">
+      <button class="nav-item active" data-view="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>আজকের</span>
+      </button>
+      <button class="nav-item" data-view="weekly">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>সাপ্তাহিক</span>
+      </button>
+      <button class="nav-item" data-view="manage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>সব টিউশনি</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Add/Edit Modal -->
@@ -775,6 +851,7 @@
       { i: 5, label: "শুক্র" }
     ];
     const DAY_NAME = { 0: "রবিবার", 1: "সোমবার", 2: "মঙ্গলবার", 3: "বুধবার", 4: "বৃহস্পতিবার", 5: "শুক্রবার", 6: "শনিবার" };
+    const VIEW_TITLES = { today: "আজকের রুটিন", weekly: "সাপ্তাহিক রুটিন", manage: "সব টিউশনি" };
 
     let currentUser = null;
     let tuitions = [];
@@ -783,16 +860,29 @@
 
     const $ = id => document.getElementById(id);
 
-    // Theme toggle
+    // Theme
     const savedTheme = localStorage.getItem("tt_theme") || "light";
     document.documentElement.setAttribute("data-theme", savedTheme);
-    $("theme-toggle").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    $("theme-icon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
     $("theme-toggle").onclick = () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("tt_theme", next);
-      $("theme-toggle").textContent = next === "dark" ? "☀️" : "🌙";
+      $("theme-icon").textContent = next === "dark" ? "☀️" : "🌙";
     };
+
+    // Account Dropdown
+    $("account-menu-btn").onclick = e => {
+      e.stopPropagation();
+      const isHidden = $("account-menu").classList.toggle("hidden");
+      $("account-menu-btn").setAttribute("aria-expanded", String(!isHidden));
+    };
+    document.addEventListener("click", e => {
+      if (!$("account-menu").contains(e.target) && !$("account-menu-btn").contains(e.target)) {
+        $("account-menu").classList.add("hidden");
+        $("account-menu-btn").setAttribute("aria-expanded", "false");
+      }
+    });
 
     // Day checkboxes
     $("days-grid").innerHTML = DAYS.map(d =>
@@ -817,13 +907,11 @@
     $("auth-form").onsubmit = async e => {
       e.preventDefault();
       $("auth-error").classList.add("hidden");
-      const email = $("auth-email").value.trim();
-      const pass = $("auth-password").value;
       try {
         if (isSignUp) {
-          await createUserWithEmailAndPassword(auth, email, pass);
+          await createUserWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
         } else {
-          await signInWithEmailAndPassword(auth, email, pass);
+          await signInWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
         }
       } catch (err) {
         showAuthErr(err.message);
@@ -855,13 +943,11 @@
 
       $("auth-screen").classList.add("hidden");
       $("app-screen").classList.remove("hidden");
-      $("user-email").textContent = user.email || "";
-
-      if ((user.email || "").toLowerCase() === OWNER_EMAIL.toLowerCase()) {
-        $("owner-badge").classList.remove("hidden");
-      } else {
-        $("owner-badge").classList.add("hidden");
-      }
+      const email = user.email || "";
+      $("user-email").textContent = email;
+      $("user-email-short").textContent = email.split("@")[0] || "Account";
+      $("user-avatar").textContent = (email[0] || "U").toUpperCase();
+      $("owner-badge").classList.toggle("hidden", email.toLowerCase() !== OWNER_EMAIL.toLowerCase());
 
       const colRef = collection(db, "users", user.uid, "tuitions");
       unsubSnapshot = onSnapshot(colRef, snap => {
@@ -870,17 +956,16 @@
       });
     });
 
-    // Navigation
+    // Navigation (synced between sidebar & bottom navbar)
+    const setView = v => {
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      $("view-today").classList.toggle("hidden", v !== "today");
+      $("view-weekly").classList.toggle("hidden", v !== "weekly");
+      $("view-manage").classList.toggle("hidden", v !== "manage");
+      $("page-title").textContent = VIEW_TITLES[v] || "টিউশনি ট্র্যাকার";
+    };
     document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const v = btn.dataset.view;
-        $("view-today").classList.toggle("hidden", v !== "today");
-        $("view-weekly").classList.toggle("hidden", v !== "weekly");
-        $("view-manage").classList.toggle("hidden", v !== "manage");
-        $("page-title").textContent = btn.textContent;
-      };
+      btn.onclick = () => setView(btn.dataset.view);
     });
 
     // Modal
@@ -1015,10 +1100,7 @@
         .filter(t => (t.days || []).includes(today))
         .sort((a, b) => a.startTime.localeCompare(b.startTime));
 
-      let target = null;
-      let label = "পরবর্তী টিউশনি";
-      let sub = "";
-
+      let target = null, label = "পরবর্তী টিউশনি", sub = "";
       for (const t of todayItems) {
         const [sh, sm] = t.startTime.split(":").map(Number);
         const [eh, em] = t.endTime.split(":").map(Number);
@@ -1051,7 +1133,6 @@
       const h = String(Math.floor(diff / 3600)).padStart(2, "0");
       const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
       const s = String(diff % 60).padStart(2, "0");
-
       $("cd-label").textContent = label;
       $("cd-title").textContent = target.name;
       $("cd-sub").textContent = sub;
