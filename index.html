@@ -170,7 +170,7 @@
       color: var(--text-muted);
       margin-bottom: 6px;
     }
-    .field input, .field select {
+    .field input {
       width: 100%;
       height: 42px;
       padding: 0 13px;
@@ -182,8 +182,8 @@
       font-family: inherit;
       transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    .field input:hover, .field select:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
-    .field input:focus, .field select:focus {
+    .field input:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .field input:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
@@ -555,8 +555,93 @@
     .chip:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .chip small { display: block; font-weight: 500; opacity: 0.92; margin-top: 2px; }
 
-    /* Manage Toolbar */
-    .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 175px; gap: 10px; margin-bottom: 14px; }
+    /* Professional Search + Filter Toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 198px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-box, .select-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon, .select-icon, .select-chevron {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: color 0.18s var(--ease);
+    }
+    .search-icon { left: 13px; }
+    .select-icon { left: 12px; width: 16px; height: 16px; }
+    .select-chevron { right: 12px; width: 16px; height: 16px; }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 40px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      font-family: inherit;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .search-box:focus-within .search-icon { color: var(--primary); }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .clear-btn:hover { background: var(--surface-2); color: var(--text); }
+
+    .filter-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .filter-select:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .filter-select:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
 
     /* Modals & Toast */
     .modal-bg {
@@ -598,7 +683,7 @@
     }
     .day-check:hover { border-color: var(--primary); background: var(--primary-soft); }
     .color-row { display: flex; align-items: center; gap: 10px; }
-    .color-input { width: 52px !important; height: 42px !important; padding: 3px !important; cursor: pointer; flex-shrink: 0; }
+    .color-input { width: 52px !important; height: 42px !important; padding: 3px !important; cursor: pointer; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
     .color-hex { font-size: 13px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
     .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
@@ -635,7 +720,7 @@
       .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .stat-card { padding: 12px; }
       .stat-value { font-size: 19px; }
-      .toolbar { grid-template-columns: minmax(0, 1fr); }
+      .toolbar { grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .hero-countdown { padding: 20px; border-radius: 16px; }
       .cd-timer { font-size: 32px; }
       .list-item { flex-wrap: wrap; }
@@ -838,17 +923,32 @@
         <section id="view-manage" class="hidden">
           <div class="card">
             <div class="toolbar">
-              <input type="text" id="search-input" placeholder="ছাত্র/ব্যাচের নাম বা বিষয় খুঁজুন..." />
-              <select id="day-filter">
-                <option value="all">সব দিন</option>
-                <option value="6">শনিবার</option>
-                <option value="0">রবিবার</option>
-                <option value="1">সোমবার</option>
-                <option value="2">মঙ্গলবার</option>
-                <option value="3">বুধবার</option>
-                <option value="4">বৃহস্পতিবার</option>
-                <option value="5">শুক্রবার</option>
-              </select>
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="text" id="search-input" class="search-input" placeholder="ছাত্র/ব্যাচের নাম বা বিষয় খুঁজুন..." autocomplete="off" />
+                <button type="button" id="clear-search" class="clear-btn hidden" aria-label="খোঁজা মুছুন">✕</button>
+              </div>
+
+              <div class="select-box">
+                <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M7 12h10M10 18h4"/>
+                </svg>
+                <select id="day-filter" class="filter-select" aria-label="দিন অনুযায়ী ফিল্টার">
+                  <option value="all">সব দিন</option>
+                  <option value="6">শনিবার</option>
+                  <option value="0">রবিবার</option>
+                  <option value="1">সোমবার</option>
+                  <option value="2">মঙ্গলবার</option>
+                  <option value="3">বুধবার</option>
+                  <option value="4">বৃহস্পতিবার</option>
+                  <option value="5">শুক্রবার</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
             </div>
             <div id="manage-list"></div>
           </div>
@@ -1037,6 +1137,21 @@
 
     $("t-color").oninput = e => { $("t-color-hex").textContent = e.target.value.toUpperCase(); };
 
+    const syncSearchClear = () => {
+      $("clear-search").classList.toggle("hidden", !$("search-input").value.trim());
+    };
+    $("search-input").addEventListener("input", () => {
+      syncSearchClear();
+      renderManage();
+    });
+    $("clear-search").addEventListener("click", () => {
+      $("search-input").value = "";
+      syncSearchClear();
+      $("search-input").focus();
+      renderManage();
+    });
+    $("day-filter").onchange = () => renderManage();
+
     $("auth-toggle-link").onclick = () => {
       isSignUp = !isSignUp;
       $("auth-submit").textContent = isSignUp ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন";
@@ -1136,9 +1251,6 @@
       $("confirm-bg").classList.add("hidden");
       showToast("টিউশনি ডিলিট হয়েছে");
     };
-
-    $("search-input").oninput = () => renderManage();
-    $("day-filter").onchange = () => renderManage();
 
     const toMin = t => { const [h, m] = (t || "0:0").split(":").map(Number); return h * 60 + m; };
     const fmtTime = t => {
