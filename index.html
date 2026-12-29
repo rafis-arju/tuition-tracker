@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,26 +8,105 @@
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-muted: #f1f5f9;
+      --surface-2: #f1f5f9;
+      --surface-hover: #e2e8f0;
       --text: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
       --danger: #dc2626;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --gold-bg: #fef3c7;
+      --gold-text: #92400e;
+      --gold-border: #fde68a;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-hover: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --gold-bg: rgba(245, 158, 11, 0.16);
+      --gold-text: #fbbf24;
+      --gold-border: rgba(245, 158, 11, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-icon {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-icon:hover { background: var(--surface-hover); }
 
     /* Auth Screen */
     .auth-wrap {
@@ -36,263 +115,455 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.08), transparent 40%),
+        var(--bg);
     }
     .auth-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
       color: var(--text);
     }
-    .brand span { color: var(--primary); }
-    .auth-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
-    .field { margin-bottom: 14px; }
+    .brand span.accent { color: var(--primary); }
+    .auth-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 8px 0 24px;
+    }
+    .field { margin-bottom: 16px; }
     .field label {
       display: block;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 6px;
+      color: var(--text);
     }
     .field input, .field select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       font-size: 14px;
-      background: var(--surface);
+      background: var(--bg);
       color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .field input:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-      width: 100%;
-    }
-    .btn-outline:hover { background: var(--surface-muted); }
-    .btn-danger { background: var(--danger); color: #fff; }
     .divider {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 12px;
       color: var(--text-muted);
-      margin: 16px 0;
+      margin: 18px 0;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
     .auth-toggle {
       text-align: center;
       font-size: 13px;
       color: var(--text-muted);
-      margin-top: 16px;
+      margin-top: 20px;
     }
     .auth-toggle a {
       color: var(--primary);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
+      margin-left: 4px;
     }
+    .auth-toggle a:hover { text-decoration: underline; }
     .error-msg {
       color: var(--danger);
       font-size: 13px;
-      margin-bottom: 12px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      padding: 8px 10px;
-      border-radius: 8px;
+      margin-bottom: 14px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
     }
 
-    /* App Layout */
+    /* App Shell */
     .app {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 260px 1fr;
       min-height: 100vh;
     }
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 20px 14px;
+      padding: 22px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      padding: 0 12px;
+      margin: 26px 0 8px;
     }
     .nav-item {
       width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-align: left;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       margin-bottom: 4px;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
-    .nav-item.active, .nav-item:hover {
-      background: var(--surface-muted);
+    .nav-item:hover {
+      background: var(--surface-2);
       color: var(--text);
-      font-weight: 600;
     }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
     .user-box {
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 16px;
       font-size: 13px;
     }
     .user-email {
       font-weight: 600;
       word-break: break-all;
+      color: var(--text);
       margin-bottom: 6px;
     }
     .owner-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
+    /* Main Content */
     .main {
-      padding: 24px 28px;
-      max-width: 1100px;
+      padding: 28px 34px;
+      max-width: 1140px;
       width: 100%;
+      margin: 0 auto;
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 24px;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .topbar h1 { font-size: 22px; }
-    .topbar .date-line { font-size: 13px; color: var(--text-muted); }
+    .topbar h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .date-line {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 16px;
     }
-    .countdown-card {
-      background: #0f172a;
-      color: #fff;
-      border: none;
+    .card-header h3 {
+      font-size: 16px;
+      font-weight: 700;
     }
-    .countdown-label { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
-    .countdown-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .countdown-timer { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
 
+    /* Hero Countdown */
+    .hero-countdown {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-countdown::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.22);
+      filter: blur(50px);
+      top: -60px;
+      right: -40px;
+      pointer-events: none;
+    }
+    .cd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .cd-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .cd-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .cd-sub {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .cd-timer {
+      font-size: 40px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
+    /* Timeline & List Items */
     .list-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      gap: 12px;
+      padding: 14px 16px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
       border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .list-item h4 { font-size: 15px; margin-bottom: 3px; }
-    .list-item p { font-size: 13px; color: var(--text-muted); }
-    .empty { text-align: center; color: var(--text-muted); padding: 28px 12px; font-size: 14px; }
+    .list-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+    .list-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .list-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 36px 16px;
+      font-size: 14px;
+    }
 
+    /* Weekly Matrix Table */
+    .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
-      border-collapse: collapse;
+      min-width: 720px;
+      border-collapse: separate;
+      border-spacing: 0;
       font-size: 13px;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 12px 10px;
       text-align: center;
       vertical-align: top;
+      width: 14.28%;
     }
-    th { background: var(--surface-muted); font-weight: 600; }
+    th:first-child, td:first-child { border-left: 1px solid var(--border); }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    tr:last-child td:first-child { border-bottom-left-radius: 10px; }
+    tr:last-child td:last-child { border-bottom-right-radius: 10px; }
     .chip {
       display: block;
       color: #fff;
-      border-radius: 6px;
-      padding: 4px 6px;
-      margin-bottom: 4px;
+      border-radius: 8px;
+      padding: 7px 8px;
+      margin-bottom: 6px;
       font-size: 12px;
       font-weight: 600;
+      text-align: left;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .chip small {
+      display: block;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
     }
 
     /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
     .modal {
       background: var(--surface);
-      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
       width: 100%;
-      max-width: 460px;
-      padding: 24px;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+      max-width: 480px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px;
     }
     .days-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-top: 6px;
     }
     .day-check {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
+      gap: 6px;
+      padding: 7px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
+      background: var(--bg);
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .app { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-      .main { padding: 16px; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-label { display: none; }
+      .nav-group {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+      .nav-item {
+        width: auto;
+        white-space: nowrap;
+        margin-bottom: 0;
+      }
+      .main { padding: 18px 16px; }
+      .cd-timer { font-size: 32px; }
     }
   </style>
 </head>
@@ -301,8 +572,11 @@
   <!-- Auth Screen -->
   <div id="auth-screen" class="auth-wrap">
     <div class="auth-card">
-      <div class="brand">টিউশনি ট্র্যাকার <span>প্রো</span></div>
-      <div class="auth-sub" id="auth-subtitle">আপনার অ্যাকাউন্টে লগইন করুন</div>
+      <div class="brand">
+        <span class="brand-mark">ট</span>
+        <span>টিউশনি ট্র্যাকার <span class="accent">প্রো</span></span>
+      </div>
+      <div class="auth-sub" id="auth-subtitle">আপনার অ্যাকাউন্টে লগইন করে রুটিন সিঙ্ক করুন</div>
       <div id="auth-error" class="error-msg hidden"></div>
 
       <form id="auth-form">
@@ -314,11 +588,11 @@
           <label>পাসওয়ার্ড</label>
           <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" />
         </div>
-        <button type="submit" class="btn btn-primary" id="auth-submit">লগইন করুন</button>
+        <button type="submit" class="btn btn-primary" id="auth-submit" style="width:100%;">লগইন করুন</button>
       </form>
 
       <div class="divider">অথবা</div>
-      <button type="button" class="btn btn-outline" id="google-btn">Google দিয়ে লগইন করুন</button>
+      <button type="button" class="btn btn-outline" id="google-btn" style="width:100%;">Google দিয়ে লগইন করুন</button>
 
       <div class="auth-toggle">
         <span id="auth-toggle-text">অ্যাকাউন্ট নেই?</span>
@@ -331,15 +605,22 @@
   <div id="app-screen" class="app hidden">
     <aside class="sidebar">
       <div>
-        <div class="brand" style="margin-bottom: 20px;">টিউশনি ট্র্যাকার <span>প্রো</span></div>
-        <button class="nav-item active" data-view="today">আজকের রুটিন</button>
-        <button class="nav-item" data-view="weekly">সাপ্তাহিক রুটিন</button>
-        <button class="nav-item" data-view="manage">সব টিউশনি</button>
+        <div class="brand">
+          <span class="brand-mark">ট</span>
+          <span>টিউশনি ট্র্যাকার <span class="accent">প্রো</span></span>
+        </div>
+        <div class="nav-label">মেনু</div>
+        <div class="nav-group">
+          <button class="nav-item active" data-view="today">আজকের রুটিন</button>
+          <button class="nav-item" data-view="weekly">সাপ্তাহিক রুটিন</button>
+          <button class="nav-item" data-view="manage">সব টিউশনি</button>
+        </div>
       </div>
+
       <div class="user-box">
         <div class="user-email" id="user-email"></div>
-        <div id="owner-badge" class="owner-badge hidden">Owner</div>
-        <button class="btn btn-outline" id="logout-btn" style="padding:7px 12px;font-size:13px;">লগআউট</button>
+        <div id="owner-badge" class="owner-badge hidden">★ Owner</div>
+        <button class="btn btn-outline" id="logout-btn" style="width:100%;padding:8px 12px;font-size:13px;">লগআউট</button>
       </div>
     </aside>
 
@@ -349,47 +630,58 @@
           <h1 id="page-title">আজকের রুটিন</h1>
           <div class="date-line" id="live-clock"></div>
         </div>
-        <button class="btn btn-primary" id="open-add-btn" style="width:auto;">+ নতুন টিউশনি</button>
+        <div class="topbar-actions">
+          <button class="btn-icon" id="theme-toggle" title="থিম পরিবর্তন করুন">🌙</button>
+          <button class="btn btn-primary" id="open-add-btn">+ নতুন টিউশনি</button>
+        </div>
       </div>
 
       <!-- Today View -->
       <section id="view-today">
-        <div class="card countdown-card">
-          <div class="countdown-label" id="cd-label">পরবর্তী টিউশনি</div>
-          <div class="countdown-title" id="cd-title">কোনো টিউশনি নির্ধারিত নেই</div>
-          <div class="countdown-timer" id="cd-timer">--:--:--</div>
+        <div class="hero-countdown">
+          <div class="cd-pill"><span class="cd-dot"></span><span id="cd-label">পরবর্তী টিউশনি</span></div>
+          <div class="cd-title" id="cd-title">কোনো টিউশনি নির্ধারিত নেই</div>
+          <div class="cd-sub" id="cd-sub">নতুন টিউশনি যোগ করতে উপরের বাটনে ক্লিক করুন</div>
+          <div class="cd-timer" id="cd-timer">00:00:00</div>
         </div>
         <div class="card">
-          <h3 style="margin-bottom:14px;">আজকের তালিকা</h3>
+          <div class="card-header">
+            <h3>আজকের তালিকা</h3>
+          </div>
           <div id="today-list"></div>
         </div>
       </section>
 
       <!-- Weekly View -->
       <section id="view-weekly" class="hidden">
-        <div class="card" style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>শনি</th>
-                <th>রবি</th>
-                <th>সোম</th>
-                <th>মঙ্গল</th>
-                <th>বুধ</th>
-                <th>বৃহস্পতি</th>
-                <th>শুক্র</th>
-              </tr>
-            </thead>
-            <tbody id="weekly-body"></tbody>
-          </table>
+        <div class="card">
+          <div class="card-header">
+            <h3>সাপ্তাহিক ম্যাট্রিক্স</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>শনি</th>
+                  <th>রবি</th>
+                  <th>সোম</th>
+                  <th>মঙ্গল</th>
+                  <th>বুধ</th>
+                  <th>বৃহস্পতি</th>
+                  <th>শুক্র</th>
+                </tr>
+              </thead>
+              <tbody id="weekly-body"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       <!-- Manage View -->
       <section id="view-manage" class="hidden">
         <div class="card">
-          <div class="field" style="margin-bottom:14px;">
-            <input type="text" id="search-input" placeholder="নাম বা বিষয় দিয়ে খুঁজুন..." />
+          <div class="field" style="margin-bottom:16px;">
+            <input type="text" id="search-input" placeholder="ছাত্র/ব্যাচের নাম বা বিষয় দিয়ে খুঁজুন..." />
           </div>
           <div id="manage-list"></div>
         </div>
@@ -400,7 +692,7 @@
   <!-- Add/Edit Modal -->
   <div id="modal-bg" class="modal-bg hidden">
     <div class="modal">
-      <h3 id="modal-title" style="margin-bottom:16px;">নতুন টিউশনি যোগ করুন</h3>
+      <h3 id="modal-title">নতুন টিউশনি যোগ করুন</h3>
       <form id="tuition-form">
         <input type="hidden" id="t-id" />
         <div class="field">
@@ -427,18 +719,17 @@
         </div>
         <div class="field">
           <label>কালার</label>
-          <input type="color" id="t-color" value="#2563eb" style="height:40px;padding:2px;" />
+          <input type="color" id="t-color" value="#2563eb" style="height:42px;padding:3px;cursor:pointer;" />
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-outline" id="close-modal-btn" style="width:auto;">বাতিল</button>
-          <button type="submit" class="btn btn-primary" style="width:auto;">সেভ করুন</button>
+          <button type="button" class="btn btn-outline" id="close-modal-btn">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সেভ করুন</button>
         </div>
       </form>
     </div>
   </div>
 
   <script type="module">
-    // Import the functions you need from the SDKs you need
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
       getAuth,
@@ -459,7 +750,6 @@
       doc
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyD-s0gROF_ePFVogUSipolonQjDGRzZwg0",
       authDomain: "tuition-tracker-pro-4af38.firebaseapp.com",
@@ -471,7 +761,6 @@
 
     const OWNER_EMAIL = "raju761130@gmail.com";
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -494,6 +783,17 @@
 
     const $ = id => document.getElementById(id);
 
+    // Theme toggle
+    const savedTheme = localStorage.getItem("tt_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    $("theme-toggle").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    $("theme-toggle").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("tt_theme", next);
+      $("theme-toggle").textContent = next === "dark" ? "☀️" : "🌙";
+    };
+
     // Day checkboxes
     $("days-grid").innerHTML = DAYS.map(d =>
       `<label class="day-check"><input type="checkbox" value="${d.i}" /> ${d.label}</label>`
@@ -503,7 +803,7 @@
     $("auth-toggle-link").onclick = () => {
       isSignUp = !isSignUp;
       $("auth-submit").textContent = isSignUp ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন";
-      $("auth-subtitle").textContent = isSignUp ? "নতুন অ্যাকাউন্ট খুলুন" : "আপনার অ্যাকাউন্টে লগইন করুন";
+      $("auth-subtitle").textContent = isSignUp ? "নতুন অ্যাকাউন্ট খুলুন" : "আপনার অ্যাকাউন্টে লগইন করে রুটিন সিঙ্ক করুন";
       $("auth-toggle-text").textContent = isSignUp ? "আগেই অ্যাকাউন্ট আছে?" : "অ্যাকাউন্ট নেই?";
       $("auth-toggle-link").textContent = isSignUp ? "লগইন করুন" : "সাইন আপ করুন";
       $("auth-error").classList.add("hidden");
@@ -659,8 +959,8 @@
           .filter(t => (t.days || []).includes(d.i))
           .sort((a, b) => a.startTime.localeCompare(b.startTime));
         return `<td>${items.map(t =>
-          `<span class="chip" style="background:${t.color || '#2563eb'}">${t.name}<br>${fmtTime(t.startTime)}</span>`
-        ).join("") || "—"}</td>`;
+          `<span class="chip" style="background:${t.color || '#2563eb'}">${t.name}<small>${fmtTime(t.startTime)}</small></span>`
+        ).join("") || `<span style="color:var(--text-muted)">—</span>`}</td>`;
       }).join("");
       $("weekly-body").innerHTML = `<tr>${row}</tr>`;
     };
@@ -677,9 +977,9 @@
                 <h4>${t.name}</h4>
                 <p>${t.subject ? t.subject + " • " : ""}${fmtTime(t.startTime)} – ${fmtTime(t.endTime)} • ${(t.days || []).map(d => DAY_NAME[d]).join(", ")}</p>
               </div>
-              <div style="display:flex;gap:8px;">
-                <button class="btn btn-outline" style="width:auto;padding:6px 10px;font-size:12px;" data-edit="${t.id}">এডিট</button>
-                <button class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;" data-del="${t.id}">ডিলিট</button>
+              <div style="display:flex;gap:8px;flex-shrink:0;">
+                <button class="btn btn-outline" style="padding:6px 12px;font-size:12px;" data-edit="${t.id}">এডিট</button>
+                <button class="btn btn-danger" style="padding:6px 12px;font-size:12px;" data-del="${t.id}">ডিলিট</button>
               </div>
             </div>`).join("")
         : `<div class="empty">কোনো টিউশনি পাওয়া যায়নি।</div>`;
@@ -717,6 +1017,7 @@
 
       let target = null;
       let label = "পরবর্তী টিউশনি";
+      let sub = "";
 
       for (const t of todayItems) {
         const [sh, sm] = t.startTime.split(":").map(Number);
@@ -727,11 +1028,13 @@
         if (now >= start && now < end) {
           target = { name: t.name, time: end };
           label = "চলমান টিউশনি (শেষ হতে বাকি)";
+          sub = `${t.subject ? t.subject + " • " : ""}${fmtTime(t.startTime)} – ${fmtTime(t.endTime)}`;
           break;
         }
         if (start > now) {
           target = { name: t.name, time: start };
           label = "পরবর্তী টিউশনি (শুরু হতে বাকি)";
+          sub = `${t.subject ? t.subject + " • " : ""}${fmtTime(t.startTime)} – ${fmtTime(t.endTime)}`;
           break;
         }
       }
@@ -739,6 +1042,7 @@
       if (!target) {
         $("cd-label").textContent = "আজকের আপডেট";
         $("cd-title").textContent = "আজকের জন্য আর কোনো টিউশনি নেই";
+        $("cd-sub").textContent = "নতুন টিউশনি যোগ করতে উপরের বাটনে ক্লিক করুন";
         $("cd-timer").textContent = "00:00:00";
         return;
       }
@@ -750,6 +1054,7 @@
 
       $("cd-label").textContent = label;
       $("cd-title").textContent = target.name;
+      $("cd-sub").textContent = sub;
       $("cd-timer").textContent = `${h}:${m}:${s}`;
     };
 
