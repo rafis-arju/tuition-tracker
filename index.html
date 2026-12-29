@@ -15,7 +15,7 @@
       --border: #dce4ef;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.1);
+      --primary-soft: rgba(37, 99, 235, 0.11);
       --success: #15803d;
       --success-soft: rgba(21, 128, 61, 0.12);
       --warning: #b45309;
@@ -172,19 +172,20 @@
     }
     .field input {
       width: 100%;
-      height: 42px;
+      height: 44px;
       padding: 0 13px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       font-size: 14px;
       background: var(--bg);
       color: var(--text);
       font-family: inherit;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
     .field input:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
     .field input:focus {
       outline: none;
+      background: var(--surface);
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
@@ -347,7 +348,7 @@
       animation: popIn 0.18s var(--ease);
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .account-meta {
@@ -555,18 +556,14 @@
     .chip:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .chip small { display: block; font-weight: 500; opacity: 0.92; margin-top: 2px; }
 
-    /* Professional Search + Filter Toolbar */
+    /* Search + Filter Toolbar */
     .toolbar {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 198px;
       gap: 10px;
       margin-bottom: 14px;
     }
-    .search-box, .select-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .search-box, .select-box { position: relative; display: flex; align-items: center; }
     .search-icon, .select-icon, .select-chevron {
       position: absolute;
       width: 17px;
@@ -592,16 +589,8 @@
       font-family: inherit;
       transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
-    .search-input::placeholder { color: var(--text-muted); }
-    .search-input:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
-    .search-input:focus {
-      outline: none;
-      background: var(--surface);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
+    .search-input:focus { outline: none; background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .search-box:focus-within .search-icon { color: var(--primary); }
-
     .clear-btn {
       position: absolute;
       right: 8px;
@@ -614,8 +603,6 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 13px;
-      transition: background 0.15s var(--ease), color 0.15s var(--ease);
     }
     .clear-btn:hover { background: var(--surface-2); color: var(--text); }
 
@@ -633,22 +620,15 @@
       appearance: none;
       -webkit-appearance: none;
       cursor: pointer;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
-    .filter-select:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
-    .filter-select:focus {
-      outline: none;
-      background: var(--surface);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
+    .filter-select:focus { outline: none; background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 
-    /* Modals & Toast */
+    /* Professional Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(8, 13, 24, 0.62);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(7px);
       display: grid;
       place-items: center;
       padding: 16px;
@@ -656,37 +636,126 @@
     }
     .modal {
       width: 100%;
-      max-width: 468px;
+      max-width: 486px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 24px;
       box-shadow: var(--shadow-md);
       max-height: 92dvh;
       overflow-y: auto;
-      animation: popIn 0.18s var(--ease);
+      animation: popIn 0.2s var(--ease);
     }
-    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
-    .days-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .day-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+    .modal-head p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .icon-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 8px;
       background: var(--bg);
-      font-size: 12.5px;
-      font-weight: 600;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      transition: all 0.15s var(--ease);
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: all 0.16s var(--ease);
     }
-    .day-check:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .color-row { display: flex; align-items: center; gap: 10px; }
-    .color-input { width: 52px !important; height: 42px !important; padding: 3px !important; cursor: pointer; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
-    .color-hex { font-size: 13px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .icon-close:hover { background: var(--surface-2); color: var(--text); }
+
     .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+    /* Segmented Day Pills */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .day-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s var(--ease);
+    }
+    .day-pill:hover {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      background: var(--surface-2);
+    }
+    .day-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .day-pill.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Color Picker + Swatches */
+    .color-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .color-left { display: flex; align-items: center; gap: 10px; }
+    .color-input {
+      width: 38px;
+      height: 38px;
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .color-hex { font-size: 13px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .swatches { display: flex; align-items: center; gap: 6px; }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+    .swatch:hover { transform: scale(1.14); }
+    .swatch.active { border-color: var(--text); transform: scale(1.12); }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
 
     .toast {
       position: fixed;
@@ -725,6 +794,7 @@
       .cd-timer { font-size: 32px; }
       .list-item { flex-wrap: wrap; }
       .list-actions { width: 100%; justify-content: flex-end; }
+      .days-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
       .toast { right: 14px; left: 14px; text-align: center; }
 
       .bottom-nav {
@@ -975,21 +1045,33 @@
   <!-- Add/Edit Modal -->
   <div id="modal-bg" class="modal-bg hidden">
     <div class="modal">
-      <h3 id="modal-title">নতুন টিউশনি যোগ করুন</h3>
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">নতুন টিউশনি যোগ করুন</h3>
+          <p>সময়, দিন ও কালার সেট করে রুটিনে যুক্ত করুন</p>
+        </div>
+        <button type="button" class="icon-close" id="close-modal-x" aria-label="বন্ধ করুন">✕</button>
+      </div>
       <form id="t-form">
         <input type="hidden" id="t-id" />
-        <div class="field"><label>ছাত্র/ব্যাচের নাম</label><input type="text" id="t-name" required /></div>
-        <div class="field"><label>বিষয় (ঐচ্ছিক)</label><input type="text" id="t-subject" /></div>
+        <div class="field"><label>ছাত্র/ব্যাচের নাম</label><input type="text" id="t-name" required placeholder="যেমন: Class 10 / Sohan" /></div>
+        <div class="field"><label>বিষয় (ঐচ্ছিক)</label><input type="text" id="t-subject" placeholder="যেমন: HSC Physics" /></div>
         <div class="row">
           <div class="field"><label>শুরুর সময়</label><input type="time" id="t-start" required /></div>
           <div class="field"><label>শেষের সময়</label><input type="time" id="t-end" required /></div>
         </div>
-        <div class="field"><label>দিন নির্বাচন করুন</label><div class="days-grid" id="days-grid"></div></div>
+        <div class="field">
+          <label>দিন নির্বাচন করুন</label>
+          <div class="days-grid" id="days-grid"></div>
+        </div>
         <div class="field">
           <label>কালার</label>
-          <div class="color-row">
-            <input type="color" id="t-color" class="color-input" value="#2563eb" />
-            <span class="color-hex" id="t-color-hex">#2563EB</span>
+          <div class="color-panel">
+            <div class="color-left">
+              <input type="color" id="t-color" class="color-input" value="#2563eb" />
+              <span class="color-hex" id="t-color-hex">#2563EB</span>
+            </div>
+            <div class="swatches" id="color-swatches"></div>
           </div>
         </div>
         <div class="modal-actions">
@@ -1003,9 +1085,13 @@
   <!-- Delete Confirm Modal -->
   <div id="confirm-bg" class="modal-bg hidden">
     <div class="modal" style="max-width:380px;">
-      <h3>টিউশনি ডিলিট করবেন?</h3>
-      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:8px;">এই টিউশনিটি স্থায়ীভাবে মুছে যাবে। আপনি কি নিশ্চিত?</p>
-      <div class="modal-actions">
+      <div class="modal-head">
+        <div>
+          <h3>টিউশনি ডিলিট করবেন?</h3>
+          <p>এই টিউশনিটি স্থায়ীভাবে মুছে যাবে।</p>
+        </div>
+      </div>
+      <div class="modal-actions" style="border-top:none;padding-top:4px;margin-top:8px;">
         <button type="button" class="btn btn-outline" id="cancel-del-btn">বাতিল</button>
         <button type="button" class="btn btn-danger" id="confirm-del-btn">ডিলিট করুন</button>
       </div>
@@ -1059,6 +1145,7 @@
       { i: 4, label: "বৃহস্পতি" },
       { i: 5, label: "শুক্র" }
     ];
+    const SWATCHES = ["#2563eb", "#4f46e5", "#0d9488", "#16a34a", "#d97706", "#e11d48"];
     const DAY_NAME = { 0: "রবিবার", 1: "সোমবার", 2: "মঙ্গলবার", 3: "বুধবার", 4: "বৃহস্পতিবার", 5: "শুক্রবার", 6: "শনিবার" };
     const VIEW_TITLES = { today: "আজকের রুটিন", weekly: "সাপ্তাহিক রুটিন", manage: "সব টিউশনি" };
 
@@ -1131,19 +1218,36 @@
       e.target.value = "";
     };
 
+    // Segmented day pills
     $("days-grid").innerHTML = DAYS.map(d =>
-      `<label class="day-check"><input type="checkbox" value="${d.i}" /> ${d.label}</label>`
+      `<label class="day-pill" data-day-pill="${d.i}"><input type="checkbox" value="${d.i}" />${d.label}</label>`
     ).join("");
+    document.querySelectorAll("#days-grid .day-pill").forEach(pill => {
+      const cb = pill.querySelector("input");
+      cb.addEventListener("change", () => pill.classList.toggle("checked", cb.checked));
+    });
 
-    $("t-color").oninput = e => { $("t-color-hex").textContent = e.target.value.toUpperCase(); };
+    // Color swatches
+    $("color-swatches").innerHTML = SWATCHES.map(c =>
+      `<button type="button" class="swatch" data-swatch="${c}" style="background:${c}" aria-label="কালার ${c}"></button>`
+    ).join("");
+    const syncColorUI = color => {
+      const hex = (color || "#2563eb").toUpperCase();
+      $("t-color").value = hex;
+      $("t-color-hex").textContent = hex;
+      document.querySelectorAll("#color-swatches .swatch").forEach(s => {
+        s.classList.toggle("active", s.dataset.swatch.toUpperCase() === hex);
+      });
+    };
+    $("t-color").oninput = e => syncColorUI(e.target.value);
+    document.querySelectorAll("#color-swatches .swatch").forEach(s => {
+      s.onclick = () => syncColorUI(s.dataset.swatch);
+    });
 
     const syncSearchClear = () => {
       $("clear-search").classList.toggle("hidden", !$("search-input").value.trim());
     };
-    $("search-input").addEventListener("input", () => {
-      syncSearchClear();
-      renderManage();
-    });
+    $("search-input").addEventListener("input", () => { syncSearchClear(); renderManage(); });
     $("clear-search").addEventListener("click", () => {
       $("search-input").value = "";
       syncSearchClear();
@@ -1214,21 +1318,25 @@
     document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => setView(btn.dataset.view); });
 
     const openModal = (item = null) => {
-      const color = item ? (item.color || "#2563eb") : "#2563eb";
       $("t-id").value = item ? item.id : "";
       $("t-name").value = item ? item.name : "";
       $("t-subject").value = item ? (item.subject || "") : "";
       $("t-start").value = item ? item.startTime : "";
       $("t-end").value = item ? item.endTime : "";
-      $("t-color").value = color;
-      $("t-color-hex").textContent = color.toUpperCase();
+      syncColorUI(item ? (item.color || "#2563eb") : "#2563eb");
       $("modal-title").textContent = item ? "টিউশনি এডিট করুন" : "নতুন টিউশনি যোগ করুন";
-      document.querySelectorAll("#days-grid input").forEach(cb => { cb.checked = item ? (item.days || []).includes(Number(cb.value)) : false; });
+      document.querySelectorAll("#days-grid .day-pill").forEach(pill => {
+        const cb = pill.querySelector("input");
+        cb.checked = item ? (item.days || []).includes(Number(cb.value)) : false;
+        pill.classList.toggle("checked", cb.checked);
+      });
       $("modal-bg").classList.remove("hidden");
     };
 
+    const closeModal = () => $("modal-bg").classList.add("hidden");
     $("open-add-btn").onclick = () => openModal(null);
-    $("close-modal-btn").onclick = () => $("modal-bg").classList.add("hidden");
+    $("close-modal-btn").onclick = closeModal;
+    $("close-modal-x").onclick = closeModal;
 
     $("t-form").onsubmit = async e => {
       e.preventDefault();
@@ -1240,7 +1348,7 @@
       const colRef = collection(db, "users", currentUser.uid, "tuitions");
       if (id) { await updateDoc(doc(db, "users", currentUser.uid, "tuitions", id), data); showToast("টিউশনি আপডেট হয়েছে"); }
       else { await addDoc(colRef, data); showToast("নতুন টিউশনি যুক্ত হয়েছে"); }
-      $("modal-bg").classList.add("hidden");
+      closeModal();
     };
 
     $("cancel-del-btn").onclick = () => { pendingDeleteId = null; $("confirm-bg").classList.add("hidden"); };
